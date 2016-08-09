@@ -7,6 +7,9 @@ For best performance, all calls to the GO layer should be made through the backg
 On Android, you can use something like [Bolts](https://github.com/BoltsFramework/Bolts-Android). Example:
 
 ``` Java
+
+       final Spinner unitsSpinner = (Spinner) d.findViewById(R.id.listCaloricUnit);
+
        Task.callInBackground(new Callable<Object>() {
             @Override
             public Object call() throws Exception {
@@ -26,6 +29,7 @@ On Android, you can use something like [Bolts](https://github.com/BoltsFramework
         }).continueWith(new Continuation<Object, Object>() {
             @Override
             public Object then(Task<Object> task) throws Exception {
+                unitsSpinner.setAdapter(units);
                 return null;
             }
         }, Task.UI_THREAD_EXECUTOR);
